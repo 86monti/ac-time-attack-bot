@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ac-time-attack-bot"
+version = "0.1.0"
+description = "Discord leaderboard bot for Assetto Corsa practice time attack events."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Danny" }]
+dependencies = [
+    "discord.py>=2.4.0,<3",
+    "python-dotenv>=1.0.1,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9",
+    "ruff>=0.5.0,<1",
+]
+
+[project.scripts]
+ac-time-attack = "ac_time_attack_bot.cli:main"
+ac-time-attack-bot = "ac_time_attack_bot.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

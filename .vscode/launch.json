@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Discord Bot",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "ac_time_attack_bot",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    },
+    {
+      "name": "CLI: Leaderboard",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "ac_time_attack_bot.cli",
+      "args": ["leaderboard"],
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
+
